@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyWebP Converter - Terminal Style</title>
+    <meta name="description" content="Convert your images to WebP format easily and efficiently. Support for JPG, PNG, and other formats with advanced compression options.">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+</head>
+<body>
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <div class="terminal-button close"></div>
+                <div class="terminal-button minimize"></div>
+                <div class="terminal-button maximize"></div>
+            </div>
+            <div class="terminal-title">easywebp@terminal: ~</div>
+        </div>
+        
+        <div class="terminal-body">
+            <div class="terminal-output" id="terminalOutput">
+                <div class="terminal-line">Welcome to EasyWebP Converter v1.0</div>
+                <div class="terminal-line">Type <span class="terminal-command">help</span> for available commands</div>
+                <div class="terminal-line">> <span class="terminal-cursor"></span></div>
+            </div>
+            
+            <div class="terminal-input-container">
+                <span class="terminal-prompt">easywebp@terminal:~$ </span>
+                <input type="text" id="terminalInput" class="terminal-input" autofocus>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container hidden" id="appContainer">
+        <header class="app-header">
+            <h1>EasyWebP <span class="terminal-green">Converter</span></h1>
+            <p>Convert your images to WebP format with ease</p>
+        </header>
+
+        <main class="app-main">
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3>Fast Conversion</h3>
+                    <p>Convert multiple images simultaneously with optimized processing</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3>Privacy First</h3>
+                    <p>All processing happens in your browser. Your files never leave your device</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <h3>Easy Download</h3>
+                    <p>Download individual files or get everything in a convenient ZIP archive</p>
+                </div>
+            </section>
+
+            <!-- Conversion Interface -->
+            <section class="conversion-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>Drag & drop images here</h3>
+                        <p>or click to select files</p>
+                        <p class="file-info">Supported formats: JPG, PNG, BMP, TIFF, WebP</p>
+                        <p class="file-info">Maximum file size: 50MB</p>
+                        <button class="terminal-button primary" id="selectFilesBtn">Select Files</button>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept="image/*" class="hidden">
+                </div>
+
+                <!-- Selected Files List -->
+                <div class="selected-files hidden" id="selectedFiles">
+                    <div class="files-header">
+                        <h3>Selected Files (<span id="fileCount">0</span>)</h3>
+                        <button class="terminal-button secondary" id="clearAllBtn">Clear All</button>
+                    </div>
+                    <div class="files-list" id="filesList"></div>
+                </div>
+
+                <!-- Conversion Settings -->
+                <div class="settings hidden" id="conversionSettings">
+                    <div class="settings-header">
+                        <h3>Conversion Settings</h3>
+                        <button class="toggle-settings" id="toggleSettings">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="settings-content" id="settingsContent">
+                        <div class="setting-group">
+                            <label for="quality">Quality: <span id="qualityValue">80%</span></label>
+                            <input type="range" id="quality" min="10" max="100" value="80">
+                        </div>
+                        
+                        <div class="setting-row">
+                            <div class="setting-group">
+                                <label for="maxWidth">Max Width: <span id="maxWidthValue">1920px</span></label>
+                                <input type="range" id="maxWidth" min="100" max="4000" step="100" value="1920">
+                            </div>
+                            
+                            <div class="setting-group">
+                                <label for="maxHeight">Max Height: <span id="maxHeightValue">1080px</span></label>
+                                <input type="range" id="maxHeight" min="100" max="4000" step="100" value="1080">
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="maintainAspectRatio" checked>
+                                Maintain aspect ratio
+                            </label>
+                            <button class="terminal-button secondary small" id="resetSettings">Reset to defaults</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Convert Button -->
+                <div class="convert-button-container hidden" id="convertButtonContainer">
+                    <button class="terminal-button primary large" id="convertBtn">
+                        <span class="button-text">Convert to WebP</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section hidden" id="resultsSection">
+                <div class="results-summary">
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="summary-content">
+                            <h3 id="filesConverted">0</h3>
+                            <p>Files Converted</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </div>
+                        <div class="summary-content">
+                            <h3 id="spaceSaved">0 KB</h3>
+                            <p>Space Saved</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </div>
+                        <div class="summary-content">
+                            <h3 id="avgCompression">0%</h3>
+                            <p>Avg. Compression</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="terminal-button primary" id="downloadAllBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download All Files
+                    </button>
+                    <button class="terminal-button secondary" id="convertMoreBtn">Convert More Files</button>
+                </div>
+
+                <div class="conversion-details">
+                    <h3>Conversion Details</h3>
+                    <div class="details-list" id="detailsList"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>EasyWebP Converter - Convert images to WebP format with ease</p>
+            <p class="footer-note">All processing happens in your browser. Your files never leave your device.</p>
+        </footer>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>
