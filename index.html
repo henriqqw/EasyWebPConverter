@@ -1,43 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EasyWebP Converter - Terminal Style</title>
-    <meta name="description" content="Convert your images to WebP format easily and efficiently. Support for JPG, PNG, and other formats with advanced compression options.">
-    <link rel="stylesheet" href="styles/main.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: media:;">
+    <title>Video Frame Extractor</title>
+    <meta name="description"
+        content="Extract the first frame or all frames from a video file securely in your browser.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+    <!-- JSZip & FileSaver -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" defer></script>
+    <!-- App Script -->
+    <script type="module" src="js/app.js" defer></script>
 </head>
-<body>
-    <div class="terminal-container">
-        <div class="terminal-header">
-            <div class="terminal-buttons">
-                <div class="terminal-button close"></div>
-                <div class="terminal-button minimize"></div>
-                <div class="terminal-button maximize"></div>
-            </div>
-            <div class="terminal-title">easywebp@terminal: ~</div>
-        </div>
-        
-        <div class="terminal-body">
-            <div class="terminal-output" id="terminalOutput">
-                <div class="terminal-line">Welcome to EasyWebP Converter v1.0</div>
-                <div class="terminal-line">Type <span class="terminal-command">help</span> for available commands</div>
-                <div class="terminal-line">> <span class="terminal-cursor"></span></div>
-            </div>
-            
-            <div class="terminal-input-container">
-                <span class="terminal-prompt">easywebp@terminal:~$ </span>
-                <input type="text" id="terminalInput" class="terminal-input" autofocus>
-            </div>
-        </div>
-    </div>
 
-    <!-- Main App Container -->
-    <div class="app-container hidden" id="appContainer">
+<body class="dark-theme">
+
+    <div class="app-container">
+        <!-- Header -->
         <header class="app-header">
-            <h1>EasyWebP <span class="terminal-green">Converter</span></h1>
-            <p>Convert your images to WebP format with ease</p>
+            <h1>FrameExtractor</h1>
+            <p>Extract frames from your videos instantly. 100% Client-side privacy.</p>
         </header>
 
         <main class="app-main">
@@ -45,180 +36,162 @@
             <section class="features-section">
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                         </svg>
                     </div>
-                    <h3>Fast Conversion</h3>
-                    <p>Convert multiple images simultaneously with optimized processing</p>
+                    <h3>Fast Extraction</h3>
+                    <p>Instant frame capture from MP4, WebM, and other supported browser formats.</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                         </svg>
                     </div>
                     <h3>Privacy First</h3>
-                    <p>All processing happens in your browser. Your files never leave your device</p>
+                    <p>All processing happens locally in your browser. Your videos never touch a server.</p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
                         </svg>
                     </div>
-                    <h3>Easy Download</h3>
-                    <p>Download individual files or get everything in a convenient ZIP archive</p>
+                    <h3>High Quality</h3>
+                    <p>Export in full resolution as PNG or JPEG. Batch extract with ZIP support.</p>
                 </div>
             </section>
 
-            <!-- Conversion Interface -->
-            <section class="conversion-section">
-                <div class="upload-area" id="uploadArea">
-                    <div class="upload-content">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="17 8 12 3 7 8"></polyline>
-                            <line x1="12" y1="3" x2="12" y2="15"></line>
-                        </svg>
-                        <h3>Drag & drop images here</h3>
-                        <p>or click to select files</p>
-                        <p class="file-info">Supported formats: JPG, PNG, BMP, TIFF, WebP</p>
-                        <p class="file-info">Maximum file size: 50MB</p>
-                        <button class="terminal-button primary" id="selectFilesBtn">Select Files</button>
+            <!-- Drop Zone -->
+            <div id="drop-zone" class="upload-area">
+                <div class="upload-content">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Drag & drop video here</h3>
+                    <p>or click to select file</p>
+                    <p class="file-info">Supports MP4, WebM, Ogg</p>
+                    <button id="select-file-btn" class="macos-button primary">Select Video</button>
+                    <input type="file" id="file-input" accept="video/*" hidden>
+                </div>
+            </div>
+
+            <!-- Processing Area (Hidden initially) -->
+            <div id="processing-area" class="processing-area hidden">
+                <!-- Video Preview -->
+                <div class="video-preview-container">
+                    <video id="video-element" controls playsinline muted></video>
+                    <div class="video-info">
+                        <span id="file-name">video.mp4</span>
+                        <span class="dot">•</span>
+                        <span id="video-duration">00:00</span>
+                        <span class="dot">•</span>
+                        <span id="video-dimensions">1920x1080</span>
                     </div>
-                    <input type="file" id="fileInput" multiple accept="image/*" class="hidden">
                 </div>
 
-                <!-- Selected Files List -->
-                <div class="selected-files hidden" id="selectedFiles">
-                    <div class="files-header">
-                        <h3>Selected Files (<span id="fileCount">0</span>)</h3>
-                        <button class="terminal-button secondary" id="clearAllBtn">Clear All</button>
+                <!-- Controls -->
+                <div class="controls-panel">
+                    <div class="control-group">
+                        <label>Extraction Mode</label>
+                        <div class="toggle-group">
+                            <button class="toggle-btn active" data-mode="first">First Frame</button>
+                            <button class="toggle-btn" data-mode="all">All Frames</button>
+                        </div>
                     </div>
-                    <div class="files-list" id="filesList"></div>
-                </div>
 
-                <!-- Conversion Settings -->
-                <div class="settings hidden" id="conversionSettings">
-                    <div class="settings-header">
-                        <h3>Conversion Settings</h3>
-                        <button class="toggle-settings" id="toggleSettings">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
+                    <div id="all-frames-options" class="control-group hidden">
+                        <label>Sampling Rate</label>
+                        <div class="range-wrapper">
+                            <input type="range" id="fps-slider" min="0.5" max="30" step="0.5" value="1">
+                            <span id="fps-value" style="color:var(--macos-text-primary); font-weight:500;">1 FPS</span>
+                        </div>
+                        <p class="hint">Higher FPS = More images & longer processing time.</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Output Format</label>
+                        <select id="format-select" class="custom-select">
+                            <option value="image/png">PNG</option>
+                            <option value="image/jpeg">JPEG</option>
+                        </select>
+                    </div>
+
+                    <div id="progress-container" class="progress-container hidden">
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <span id="progress-text">Processing...</span>
+                    </div>
+
+                    <div style="display:flex; gap:10px; margin-top:1rem;">
+                        <button id="extract-btn" class="macos-button primary" style="flex:1; justify-content:center;">
+                            Extract Frame
+                        </button>
+                        <button id="reset-btn" class="macos-button secondary" style="flex:1; justify-content:center;">
+                            Start Over
                         </button>
                     </div>
-                    <div class="settings-content" id="settingsContent">
-                        <div class="setting-group">
-                            <label for="quality">Quality: <span id="qualityValue">80%</span></label>
-                            <input type="range" id="quality" min="10" max="100" value="80">
-                        </div>
-                        
-                        <div class="setting-row">
-                            <div class="setting-group">
-                                <label for="maxWidth">Max Width: <span id="maxWidthValue">1920px</span></label>
-                                <input type="range" id="maxWidth" min="100" max="4000" step="100" value="1920">
-                            </div>
-                            
-                            <div class="setting-group">
-                                <label for="maxHeight">Max Height: <span id="maxHeightValue">1080px</span></label>
-                                <input type="range" id="maxHeight" min="100" max="4000" step="100" value="1080">
-                            </div>
-                        </div>
-                        
-                        <div class="setting-group checkbox-group">
-                            <label>
-                                <input type="checkbox" id="maintainAspectRatio" checked>
-                                Maintain aspect ratio
-                            </label>
-                            <button class="terminal-button secondary small" id="resetSettings">Reset to defaults</button>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Convert Button -->
-                <div class="convert-button-container hidden" id="convertButtonContainer">
-                    <button class="terminal-button primary large" id="convertBtn">
-                        <span class="button-text">Convert to WebP</span>
-                        <span class="spinner hidden"></span>
-                    </button>
                 </div>
-            </section>
+            </div>
 
-            <!-- Results Section -->
-            <section class="results-section hidden" id="resultsSection">
+            <!-- Result Area -->
+            <section id="result-area" class="results-section hidden">
                 <div class="results-summary">
-                    <div class="summary-card">
+                    <div class="summary-card" style="width:100%; justify-content:center;">
                         <div class="summary-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
                         </div>
                         <div class="summary-content">
-                            <h3 id="filesConverted">0</h3>
-                            <p>Files Converted</p>
+                            <h3>Extraction Complete</h3>
+                            <p>Your files are ready for download</p>
                         </div>
                     </div>
-                    
-                    <div class="summary-card">
-                        <div class="summary-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="12" y1="5" x2="12" y2="19"></line>
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                            </svg>
-                        </div>
-                        <div class="summary-content">
-                            <h3 id="spaceSaved">0 KB</h3>
-                            <p>Space Saved</p>
-                        </div>
-                    </div>
-                    
-                    <div class="summary-card">
-                        <div class="summary-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="18" y1="20" x2="18" y2="10"></line>
-                                <line x1="12" y1="20" x2="12" y2="4"></line>
-                                <line x1="6" y1="20" x2="6" y2="14"></line>
-                            </svg>
-                        </div>
-                        <div class="summary-content">
-                            <h3 id="avgCompression">0%</h3>
-                            <p>Avg. Compression</p>
-                        </div>
-                    </div>
+                </div>
+
+                <div id="result-content" class="result-content">
+                    <!-- Image or Download Link will be injected here -->
                 </div>
 
                 <div class="results-actions">
-                    <button class="terminal-button primary" id="downloadAllBtn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <button id="download-btn" class="macos-button primary large">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
-                        Download All Files
+                        Download
                     </button>
-                    <button class="terminal-button secondary" id="convertMoreBtn">Convert More Files</button>
-                </div>
-
-                <div class="conversion-details">
-                    <h3>Conversion Details</h3>
-                    <div class="details-list" id="detailsList"></div>
                 </div>
             </section>
+
         </main>
 
         <footer class="app-footer">
-            <p>EasyWebP Converter - Convert images to WebP format with ease</p>
-            <p class="footer-note">All processing happens in your browser. Your files never leave your device.</p>
+            <p>FrameExtractor - Built with ❤️ using the design from EasyWebPConverter</p>
+            <p class="footer-note">Privacy friendly - files never leave your device.</p>
         </footer>
     </div>
 
-    <script src="scripts/main.js"></script>
+    <!-- Hidden Canvas for processing -->
+    <canvas id="hidden-canvas" hidden></canvas>
 </body>
+
 </html>
